@@ -1,145 +1,65 @@
-# Factory Pulse 🚨
+# Factory Pulse
 
-**Voice-First Emergency Reporting & Incident Coordination**
+**Factory Pulse** is a voice-first, real-time emergency coordination and incident intelligence prototype built with React, TypeScript, and Vite.
 
-Factory Pulse is a voice-first Emergency Operations Center (EOC) dashboard prototype built for industrial and factory environments. It enables workers to report emergencies via voice or text, visualizes active incidents across factory zones, and helps responders coordinate actions from a centralized dashboard.
+Designed for high-stress industrial environments where operators may have both hands occupied, it enables spoken multilingual incident reporting (English, Hindi, Marathi), deterministic local rule-based extraction, live map and timeline coordination, responder acknowledgements, deduplicated incident updates, and automated post-incident reviews.
 
-The goal is to make emergency reporting faster, simplify incident tracking, and give response teams a clear, real-time view of evolving situations.
-
----
-
-## 📋 Table of Contents
-
-- [Features](#-features)
-- [How It Works](#-how-it-works)
-- [Factory Zones](#-factory-zones)
-- [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
-- [Demo Scenario](#-demo-scenario)
-- [Disclaimer](#-disclaimer)
-- [Vision](#-vision)
+> **Important Prototype Disclaimer:** All incident extraction, affected-area proximity highlighting, and post-incident review observations use local rule-based heuristics and simulated responder notifications. This prototype requires **no paid API keys or external services** and has **no integration with real factory machinery or safety-critical control systems**.
 
 ---
 
-## 🚀 Features
+## Key Capabilities
 
-- **Voice-First Emergency Reporting:** Hands-free emergency reporting using voice input, with a text input fallback.
-- **Multilingual Input:** Supports voice reporting in **English**, **Hindi**, and **Marathi**.
-- **Rule-Based Incident Interpretation:** Parses unstructured reports into structured incident metadata (location, severity, type) using a local parser.
-- **Interactive Factory Floor Map:** Visualizes factory zones and equipment, highlighting primary reported locations alongside potentially affected adjacent zones.
-- **End-to-End Incident Lifecycle:** Tracks incidents across five stages: `Reported` → `Acknowledged` → `Responding` → `Contained` → `Closed`.
-- **Responder Coordination:** Allows responders to acknowledge alerts, log field actions, and switch between dashboard roles.
-- **Live Incident Timeline:** Maintains a chronological audit trail of initial reports, status changes, and responder updates.
-- **Safety Concern Tracking:** Flags and resolves critical safety hazards (e.g., gas leaks, electrical risks) during active incidents.
-- **Containerized Deployment:** Ready to run locally or via Docker Compose with Nginx.
-
----
-
-## 🏭 How It Works
-
-1. **Report an Incident:** A worker submits an emergency report using voice (English, Hindi, or Marathi) or text.
-2. **Interpret the Report:** The local rule-based parser extracts key details such as the zone, equipment, and nature of the emergency.
-3. **Visualize Impact:** The factory floor map highlights the primary incident zone and flags nearby zones that may be affected.
-4. **Acknowledge & Respond:** Responders acknowledge the incoming alert and log actions taken on the ground.
-5. **Update Status:** The incident advances through lifecycle stages from `Reported` to `Closed`.
-6. **Maintain Visibility:** All reports, status transitions, and safety concerns are logged on a live timeline.
+- **Voice-First Multilingual Reporting:** Uses the browser Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`) with support for `en-US`, `en-IN`, `hi-IN` (Hindi), and `mr-IN` (Marathi), plus full text fallback and one-click sample voice phrase triggers.
+- **Hands-Free `"Should I submit?"` Confirmation:** Supports vocal confirmation (`"Yes"` / `"Submit"` / `"हाँ"` / `"हो"` or `"No"` / `"Cancel"` / `"Edit"`) or manual inspection & field correction before submitting.
+- **Local Rule-Based Incident Extraction:** Parses incident type, severity, location/machine, agency, hazards, affected zones, action taken, and assistance required locally without external AI APIs. Explicitly distinguishes **Reported (Unverified)** data from **Responder Verified** facts.
+- **Interactive Simulated Factory Map:** Displays zones (`Zone A`–`Zone F`), equipment nodes (`M-12`, `CNC-04`, `OVN-02`, `T-07`, `BLR-01`, etc.), and emergency exits, highlighting reported vs. responder-verified affected areas and adjacent potentially affected zones.
+- **Live Coordination & Deduplication:** Immediately updates the incident feed, map, timeline, and simulated responder dispatch notifications; detects matching active incidents to merge follow-up reports rather than creating duplicates.
+- **Live Incident Timeline & Concerns Tracker:** Chronological log showing timestamp, reporter, original transcript, structured extraction, status transitions (`reported` → `acknowledged` → `responding` → `contained` → `closed`), and unresolved concerns.
+- **Automated Post-Incident Review:** Closing an incident generates a structured review (summary, chronology, reported actions, acknowledgement times, outcome, and heuristic communication gap observations clearly labeled as generated observations).
+- **Local Persistence & Demo Reset:** All incidents, timelines, and notifications persist in `localStorage` across refreshes, with a **Reset Demo Data** button in the top bar.
 
 ---
 
-## 🗺️ Factory Zones
-
-The prototype simulates a six-zone industrial facility layout:
-
-| Zone | Area Name | Primary Function |
-| :--- | :--- | :--- |
-| **Zone A** | Receiving | Raw material intake & storage |
-| **Zone B** | Fabrication | Machining & structural processing |
-| **Zone C** | Chemical / Solvent | Hazardous materials & chemical handling |
-| **Zone D** | Assembly | Product assembly & integration |
-| **Zone E** | Boiler / Power | Thermal generation & power distribution |
-| **Zone F** | Control / Dock | Operations control & shipping dock |
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend:** React, TypeScript, Vite, CSS
-- **Voice Recognition:** Web Speech API
-- **Deployment & Infrastructure:** Docker, Docker Compose, Nginx
-
----
-
-## ⚙️ Getting Started
+## Local Development
 
 ### Prerequisites
+- Node.js 18+ (tested with Node 24)
+- npm 9+
 
-- [Node.js](https://nodejs.org) (v18+ recommended) and `npm`
-- [Docker Desktop](https://docker.com) *(optional, for containerized setup)*
-- A Chromium-based browser (Chrome or Edge) for full Web Speech API support
+### Installation & Startup
+```bash
+npm install
+npm run dev
+```
 
-### Option 1: Local Development
+Open `http://localhost:3000` (or the Vite URL printed in the terminal).
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd factory-pulse
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. Open the local URL displayed in your terminal (typically `http://localhost:5173`).
-
-### Option 2: Run with Docker
-
-1. **Build and start the container:**
-   ```bash
-   docker compose up --build -d
-   ```
-
-2. **Access the application:**
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-3. **Stop the container:**
-   ```bash
-   docker compose down
-   ```
+### Production Build & Preview
+```bash
+npm run build
+npm run preview
+```
 
 ---
 
-## 🎙️ Demo Scenario
+## Docker Startup
 
-To test the end-to-end workflow, try simulating an emergency near **Boiler B-1 in Zone E**:
+Run the full production build served via Nginx on port `3000`:
 
-1. Submit a voice or text report (e.g., *"Fire and pressure spike near Boiler B-1 in Zone E"*).
-2. Observe the parser extract the location and incident details onto the dashboard.
-3. Verify that **Zone E** is highlighted as the primary incident zone, while adjacent areas (**Zones B and F**) are flagged as potentially affected.
-4. Switch to a responder role, acknowledge the alert, and log a safety concern or field action.
-5. Watch the live timeline update as the incident progresses toward containment and closure.
+```bash
+docker compose up --build -d
+```
 
----
+Then visit `http://localhost:3000`.
 
-## ⚠️ Disclaimer
-
-**Factory Pulse** is a hackathon prototype built to demonstrate voice-first incident reporting and simulated emergency coordination.
-
-- It does **not** integrate with real industrial sensors, PLC/SCADA systems, fire suppression hardware, or emergency dispatch services.
-- All incident telemetry, zone impact logic, and responder workflows are simulated for demonstration purposes.
-- This software is not certified for industrial safety use and must not replace established workplace emergency procedures.
+To stop:
+```bash
+docker compose down
+```
 
 ---
 
-## 💡 Vision
+## Environment Variables
 
-To make critical workplace safety reporting faster, more accessible, and language-inclusive through voice-first interaction—empowering frontline workers to report hazards immediately while giving response teams a shared operational picture.
-
----
-
-*Built for the **India Runs on Voice Hackathon** — Scaler × Wispr Flow.*
+No `.env` file is required to build or run Factory Pulse. Optional display overrides are documented in `.env.example`.

@@ -1,0 +1,298 @@
+import {
+  FactoryEquipment,
+  FactoryZone,
+  OperatorProfile,
+  SpeechLanguageCode,
+} from '../types/incident';
+
+export const FACTORY_ZONES: FactoryZone[] = [
+  {
+    id: 'zone-a',
+    code: 'ZONE A',
+    name: 'Raw Material & Receiving Bay',
+    shortName: 'Receiving',
+    description: 'Pallet intake, forklift staging, and raw coil storage',
+    x: 24,
+    y: 28,
+    width: 240,
+    height: 185,
+    adjacentZoneIds: ['zone-b', 'zone-d'],
+    exits: [{ label: 'EXIT A1', x: 202, y: 36 }],
+  },
+  {
+    id: 'zone-b',
+    code: 'ZONE B',
+    name: 'Fabrication & Press Line',
+    shortName: 'Fabrication',
+    description: 'Hydraulic press M-12, CNC milling cell, and curing oven',
+    x: 282,
+    y: 28,
+    width: 280,
+    height: 185,
+    adjacentZoneIds: ['zone-a', 'zone-c', 'zone-e'],
+    exits: [{ label: 'EXIT B1', x: 500, y: 36 }],
+  },
+  {
+    id: 'zone-c',
+    code: 'ZONE C',
+    name: 'Chemical & Solvent Processing',
+    shortName: 'Chem / Solvent',
+    description: 'Solvent storage tank T-07, mixing vats, and fume hood',
+    x: 580,
+    y: 28,
+    width: 256,
+    height: 185,
+    adjacentZoneIds: ['zone-b', 'zone-f'],
+    exits: [{ label: 'EXIT C1', x: 774, y: 36 }],
+  },
+  {
+    id: 'zone-d',
+    code: 'ZONE D',
+    name: 'Assembly & Packaging Hall',
+    shortName: 'Assembly',
+    description: 'Conveyor packaging line and finished goods staging',
+    x: 24,
+    y: 234,
+    width: 240,
+    height: 185,
+    adjacentZoneIds: ['zone-a', 'zone-e'],
+    exits: [{ label: 'EXIT D1', x: 36, y: 399 }],
+  },
+  {
+    id: 'zone-e',
+    code: 'ZONE E',
+    name: 'Boiler & Power Substation',
+    shortName: 'Boiler / Power',
+    description: 'High-pressure boiler BLR-01 and main HV switchgear SUB-01',
+    x: 282,
+    y: 234,
+    width: 280,
+    height: 185,
+    adjacentZoneIds: ['zone-b', 'zone-d', 'zone-f'],
+    exits: [{ label: 'EXIT E1', x: 500, y: 399 }],
+  },
+  {
+    id: 'zone-f',
+    code: 'ZONE F',
+    name: 'Control Room & Dispatch Dock',
+    shortName: 'Control / Dock',
+    description: 'EHS command desk, medical kit station, and emergency staging',
+    x: 580,
+    y: 234,
+    width: 256,
+    height: 185,
+    adjacentZoneIds: ['zone-c', 'zone-e'],
+    exits: [{ label: 'EXIT F1', x: 774, y: 399 }],
+  },
+];
+
+export const FACTORY_EQUIPMENT: FactoryEquipment[] = [
+  {
+    id: 'eq-rcv-01',
+    code: 'RCV-01',
+    name: 'Forklift Charging Bay',
+    zoneId: 'zone-a',
+    x: 138,
+    y: 122,
+    kind: 'conveyor',
+    aliases: ['rcv-01', 'rcv 1', 'forklift', 'charging bay', 'receiving', 'zone a'],
+  },
+  {
+    id: 'eq-m-12',
+    code: 'M-12',
+    name: 'Machine 12 — Hydraulic Press',
+    zoneId: 'zone-b',
+    x: 342,
+    y: 102,
+    kind: 'press',
+    aliases: [
+      'machine 12',
+      'machine twelve',
+      'm-12',
+      'm12',
+      'press 12',
+      'hydraulic press',
+      'मशीन 12',
+      'मशीन १२',
+      'मशिन 12',
+      'मशिन १२',
+    ],
+  },
+  {
+    id: 'eq-cnc-04',
+    code: 'CNC-04',
+    name: 'CNC-04 Milling Cell',
+    zoneId: 'zone-b',
+    x: 426,
+    y: 152,
+    kind: 'cnc',
+    aliases: ['cnc-04', 'cnc 04', 'cnc 4', 'cnc4', 'milling', 'सीएनसी 4'],
+  },
+  {
+    id: 'eq-ovn-02',
+    code: 'OVN-02',
+    name: 'Curing Oven 02',
+    zoneId: 'zone-b',
+    x: 504,
+    y: 98,
+    kind: 'oven',
+    aliases: ['ovn-02', 'oven 2', 'oven 02', 'curing oven', 'ओवन'],
+  },
+  {
+    id: 'eq-t-07',
+    code: 'T-07',
+    name: 'Solvent Tank T-07',
+    zoneId: 'zone-c',
+    x: 656,
+    y: 104,
+    kind: 'tank',
+    aliases: ['t-07', 't07', 'tank 7', 'tank 07', 'solvent tank', 'टैंक 7', 'टँक 7'],
+  },
+  {
+    id: 'eq-chm-02',
+    code: 'CHM-02',
+    name: 'Chemical Mixing Vat 02',
+    zoneId: 'zone-c',
+    x: 752,
+    y: 148,
+    kind: 'tank',
+    aliases: ['chm-02', 'mixing vat', 'chemical vat', 'mixer 2'],
+  },
+  {
+    id: 'eq-pkg-01',
+    code: 'PKG-01',
+    name: 'Packaging Line 01',
+    zoneId: 'zone-d',
+    x: 142,
+    y: 326,
+    kind: 'conveyor',
+    aliases: ['pkg-01', 'packaging', 'conveyor', 'assembly line', 'पॅकेजिंग'],
+  },
+  {
+    id: 'eq-blr-01',
+    code: 'BLR-01',
+    name: 'Boiler B-1',
+    zoneId: 'zone-e',
+    x: 356,
+    y: 318,
+    kind: 'boiler',
+    aliases: ['blr-01', 'boiler 1', 'boiler b-1', 'boiler b1', 'boiler', 'बॉयलर'],
+  },
+  {
+    id: 'eq-sub-01',
+    code: 'SUB-01',
+    name: 'HV Switchgear SUB-01',
+    zoneId: 'zone-e',
+    x: 486,
+    y: 332,
+    kind: 'switchgear',
+    aliases: ['sub-01', 'switchgear', 'substation', 'panel', 'electrical panel', 'स्विचगियर'],
+  },
+  {
+    id: 'eq-ctl-01',
+    code: 'CTL-01',
+    name: 'Control & Medical Desk',
+    zoneId: 'zone-f',
+    x: 706,
+    y: 326,
+    kind: 'control',
+    aliases: ['ctl-01', 'control room', 'dispatch dock', 'medical station', 'कंट्रोल रूम'],
+  },
+];
+
+export const OPERATOR_PROFILES: OperatorProfile[] = [
+  {
+    id: 'op-floor-1',
+    name: 'Rohan Deshmukh',
+    role: 'Line B Operator',
+    badge: 'OP-214',
+    isResponder: false,
+  },
+  {
+    id: 'resp-fire-1',
+    name: 'Capt. Vikram Nair',
+    role: 'Plant Fire Lead',
+    badge: 'ERT-01',
+    isResponder: true,
+  },
+  {
+    id: 'resp-ehs-1',
+    name: 'Meera Kulkarni',
+    role: 'EHS Safety Officer',
+    badge: 'EHS-04',
+    isResponder: true,
+  },
+  {
+    id: 'resp-maint-1',
+    name: 'Suresh Patil',
+    role: 'Electrical & Isolation Lead',
+    badge: 'MNT-09',
+    isResponder: true,
+  },
+];
+
+export const SPEECH_LANGUAGES: {
+  code: SpeechLanguageCode;
+  label: string;
+  shortLabel: string;
+  placeholder: string;
+}[] = [
+  {
+    code: 'en-IN',
+    label: 'English (India)',
+    shortLabel: 'EN-IN',
+    placeholder: 'Speak or type e.g. "Help, there is a fire near machine 12"',
+  },
+  {
+    code: 'en-US',
+    label: 'English (US)',
+    shortLabel: 'EN-US',
+    placeholder: 'Speak or type e.g. "Chemical leak at solvent tank T-07, evacuating Zone C"',
+  },
+  {
+    code: 'hi-IN',
+    label: 'हिन्दी (Hindi)',
+    shortLabel: 'HI-IN',
+    placeholder: 'बोलें या लिखें: "मशीन 12 के पास आग लग गई है, धुआं फैल रहा है"',
+  },
+  {
+    code: 'mr-IN',
+    label: 'मराठी (Marathi)',
+    shortLabel: 'MR-IN',
+    placeholder: 'बोला किंवा टाइप करा: "वात्सवा आग लगली, मशीन 12 जवळ धूर आहे"',
+  },
+];
+
+export interface SampleVoicePhrase {
+  id: string;
+  language: SpeechLanguageCode;
+  label: string;
+  text: string;
+}
+
+export const SAMPLE_VOICE_PHRASES: SampleVoicePhrase[] = [
+  {
+    id: 'sample-en-fire',
+    language: 'en-IN',
+    label: 'EN: Fire near Machine 12',
+    text: 'Help, there is a fire near machine 12, heavy smoke spreading, I hit emergency stop and need fire team.',
+  },
+  {
+    id: 'sample-mr-fire',
+    language: 'mr-IN',
+    label: 'MR: वात्सवा आग लगली',
+    text: 'वात्सवा आग लगली, मशीन 12 जवळ खूप धूर आहे, ताबडतोब मदत पाठवा',
+  },
+  {
+    id: 'sample-hi-leak',
+    language: 'hi-IN',
+    label: 'HI: टैंक T-07 गैस रिसाव',
+    text: 'बचाओ टैंक T-07 के पास केमिकल गैस रिसाव हो रहा है, जोन सी खाली कर रहे हैं, हज़मत टीम भेजें',
+  },
+  {
+    id: 'sample-en-update',
+    language: 'en-IN',
+    label: 'EN: Boiler B-1 Update (Dedup)',
+    text: 'Update on boiler B-1 in Zone E: main fuel valve closed, smoke clearing, power isolation still needed.',
+  },
+];
